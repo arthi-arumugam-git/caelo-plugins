@@ -1,0 +1,12 @@
+{
+  "context_servers": {
+    "caelo": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "caelo@0.1.7",
+        "--mcp"
+      ]
+    }
+  }
+}
