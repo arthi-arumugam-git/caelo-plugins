@@ -82,10 +82,6 @@ For a standalone terminal scan, run `npx caelo@0.1.8 .` in your project director
 | verify_fixes | A rescan with a comparison to the earlier plan |
 | passport_summary | Coverage and finding counts without file paths |
 | guard_policy | Draft monitoring checks from a natural-language request and identify unsupported conditions |
-| guard_policy | Draft monitoring checks from a natural-language request and identify unsupported conditions |
-| guard_policy | Draft monitoring checks from a natural-language request and identify unsupported conditions |
-| guard_policy | Draft monitoring checks from a natural-language request and identify unsupported conditions |
-| guard_policy | Draft monitoring checks from a natural-language request and identify unsupported conditions |
 
 ## Local actions and privacy
 
