@@ -85,6 +85,7 @@ For a standalone terminal scan, run `npx caelo@0.1.8 .` in your project director
 | guard_policy | Draft monitoring checks from a natural-language request and identify unsupported conditions |
 | guard_policy | Draft monitoring checks from a natural-language request and identify unsupported conditions |
 | guard_policy | Draft monitoring checks from a natural-language request and identify unsupported conditions |
+| guard_policy | Draft monitoring checks from a natural-language request and identify unsupported conditions |
 
 ## Local actions and privacy
 
