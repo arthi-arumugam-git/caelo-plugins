@@ -13,7 +13,7 @@ jobs:
           package-manager-cache: false
       - name: Install the scanner outside the project
         working-directory: ${{ runner.temp }}
-        run: npm install --prefix "$RUNNER_TEMP/caelo-preview-runtime" --ignore-scripts --no-audit --no-fund --save-exact --registry https://registry.npmjs.org caelo@0.1.7
+        run: npm install --prefix "$RUNNER_TEMP/caelo-preview-runtime" --ignore-scripts --no-audit --no-fund --save-exact --registry https://registry.npmjs.org caelo@0.1.8
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false

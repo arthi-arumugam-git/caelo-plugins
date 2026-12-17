@@ -3,7 +3,7 @@
 Documentation checked 17 December 2026. These are ready-to-merge examples, not installed settings or a claim of runtime parity across every client. Every sample starts the same server:
 
 ```text
-npx -y caelo@0.1.7 --mcp
+npx -y caelo@0.1.8 --mcp
 ```
 
 They contain no automatic approval, trust, enabling/disabling, permission, environment or hook settings. Saving a server configuration can still make a client start it according to that client's existing settings. Review the settings and permissions before installation.
@@ -35,4 +35,4 @@ On Windows, some hosts may require an executable path or their documented shell-
 | Continue: `continue.json` | New project file `.continue/mcpServers/caelo.json`, or merge if it already exists | [Continue MCP](https://docs.continue.dev/customize/deep-dives/mcp). Official docs explicitly support Claude/Cursor-style JSON files in this folder. MCP tools require Agent mode. |
 | Gemini CLI: `gemini-cli.json` | Existing `.gemini/settings.json` at the desired user/project scope, inside `mcpServers` | [Gemini MCP](https://geminicli.com/docs/tools/mcp-server/). Use either this direct configuration or the Caelo extension, not both. |
 
-These samples connect the local scanner. They do not install additional skills or grant access to paid services. Check that the client lists all four tools before relying on the integration.
+These samples connect the local scanner. They do not install additional skills or grant access to paid services. Check that the client lists all five tools before relying on the integration.

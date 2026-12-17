@@ -47,7 +47,9 @@ export function readOrdinary(file, limit, allowMissing = false) {
   } finally { fs.closeSync(fd); }
 }
 
-export function git(root, args, expected = [0]) {
+export function git(root, args, expected = [0], { maxBuffer = 8192 } = {}) {
+  if (!Number.isInteger(maxBuffer) || maxBuffer < 1 || maxBuffer > 4 * 1024 * 1024)
+    fail("Git output limit is outside the supported bounds.");
   const env = { ...process.env };
   for (const key of Object.keys(env)) if (/^GIT_/i.test(key)) delete env[key];
   env.GIT_TERMINAL_PROMPT = "0";
@@ -67,7 +69,7 @@ export function git(root, args, expected = [0]) {
   }
   if (!binary) fail("Install Git to verify this project.");
   const result = spawnSync(binary, ["--no-optional-locks", "-C", root, "-c", "core.fsmonitor=false", ...args], {
-    cwd: path.dirname(process.execPath), env, encoding: "utf8", timeout: 4000, maxBuffer: 8192, windowsHide: true,
+    cwd: path.dirname(process.execPath), env, encoding: "utf8", timeout: 4000, maxBuffer, windowsHide: true,
   });
   if (result.error || !expected.includes(result.status)) fail("Git could not verify this project. No fix is available.");
   return result;

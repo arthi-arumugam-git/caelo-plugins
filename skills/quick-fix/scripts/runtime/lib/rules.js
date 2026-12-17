@@ -398,7 +398,7 @@ function liveBrowserRead(text, index, name, kind) {
   if (/\bapiKey\s*:[^,\n]*$/.test(text.slice(lineStart, index)) && /^[^{}]*\b(?:authDomain|messagingSenderId)\s*:/.test(after)) return false;
   // A bundler `define` that maps a name to itself runs in Node and ships nothing by itself. Client code
   // that names the variable is reported where it reads it.
-  if (new RegExp(String.raw`['"](?:process\.env|import\.meta\.env)\.${name}['"]\s*:\s*JSON\.stringify\([^)\n]*\b${name}\b`).test(line)) return false;
+  if (line.includes("JSON.stringify") && new RegExp(String.raw`['"](?:process\.env|import\.meta\.env)\.${name}['"]\s*:\s*JSON\.stringify\([^)\n]*\b${name}\b`).test(line)) return false;
   if (kind !== "unclear") return true;
   // Follow the value one step: the name it is stored under (const appKey = ..., apiKey: ...).
   const held = /(?:(?:const|let|var)\s+(\w+)\s*(?::[^=\n]*)?=|(\w+)\s*:)\s*[^\n]*$/.exec(text.slice(lineStart, index));

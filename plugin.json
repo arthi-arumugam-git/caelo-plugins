@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "caelo",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Scan a local project with Caelo by Irth Labs. Preview fixes for free, apply approved Quick Fix repairs or set up Guard with existing access.",
   "author": {
     "name": "Irth Labs",

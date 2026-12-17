@@ -12,6 +12,7 @@ const MAX_BYTES = 4_000_000_000;
 const MAX_ONE = 500_000_000;
 const MAX_FILES = 300_000;
 const MAX_HASHES = 3_000_000;
+const MAX_PAIRS = 100_000; // bound the quadratic search for two separated strings in one file
 const MAX_DEEP = 5_000_000; // a larger file is searched for the plain key only
 // Other people's code, and caches. They are large, and nobody splits or encodes a key in them, so the plain key is enough.
 const INSTALLED = new Set(["node_modules", "vendor", ".venv", "venv", ".yarn", ".pnpm-store", ".tox", "bower_components", "Pods", ".gradle", ".dart_tool", ".terraform",
@@ -107,6 +108,7 @@ export function findKeys(project, marks, salt) {
 
   const searchText = (text) => {
     const hit = new Set();
+    let pairs = 0;
     seen = new Set();
     const strings = stringsIn(text);
     for (const t of forms(text, strings)) {
@@ -120,11 +122,11 @@ export function findKeys(project, marks, salt) {
     for (const s of new Set(strings)) if (/^[\w.+/=-]+$/.test(s)) (byLength.get(s.length) ?? byLength.set(s.length, []).get(s.length)).push(s);
     for (const { start, sizes } of starts) for (const list of byLength.values()) for (const a of list) {
       if (a.startsWith(start) || (a.length > 1 && start.startsWith(a))) for (const n of sizes) for (const b of byLength.get(n - a.length) ?? []) {
-        if (hashes > MAX_HASHES) return hit;
+        if (++pairs > MAX_PAIRS || hashes > MAX_HASHES) return { hit, limited: true };
         check(a + b, hit);
       }
     }
-    return hit;
+    return { hit, limited: false };
   };
 
   /** The plain key in the bytes of a file. */
@@ -166,7 +168,9 @@ export function findKeys(project, marks, salt) {
         // Text with two bytes for each character has a zero in every second one.
         const zero = data.indexOf(0);
         const text = zero === -1 ? data.toString("utf8") : zero < 4 ? data.toString("latin1").replace(/\0/g, "") : "";
-        for (const h of searchText(text)) hit.add(h);
+        const searched = searchText(text);
+        for (const h of searched.hit) hit.add(h);
+        if (searched.limited) skipped.push(clean(rel));
       }
       for (const h of hit) found.set(h, [...(found.get(h) ?? []), clean(rel)]);
     }

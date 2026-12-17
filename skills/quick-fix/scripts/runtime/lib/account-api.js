@@ -1,4 +1,4 @@
-// The only file in Caelo that opens a network connection. It is loaded by `login`, `logout`, `account`,
+// Account requests and optional notifications. It is loaded by `login`, `logout`, `account`,
 // `guard`, `guard ci` and a signed-in `--apply-fix` or `--fix --apply`, never by a scan, --json or --mcp.
 import http from "node:http";
 import https from "node:https";

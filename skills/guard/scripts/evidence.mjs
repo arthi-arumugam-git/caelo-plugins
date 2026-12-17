@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 
 export function summarizeEvidence(value, {gate=false, notBefore=0}={}) {
   const unknown={format:'caelo-guard-check/v1',verified:false,comparison:'unconfirmed',introduced:null,critical:null,exitCode:2};
-  if (!value || value.format!=='caelo-guard/v1' || value.caelo!=='0.1.7' || !value.summary || !value.coverage) return unknown;
+  if (!value || value.format!=='caelo-guard/v1' || value.caelo!=='0.1.8' || !value.summary || !value.coverage) return unknown;
   if (value.summary.comparison!=='complete' || value.coverage.comparison!=='complete' || value.coverage.head!=='completed') return unknown;
   const at=Date.parse(value.summary.at), introduced=value.summary.introduced, critical=value.summary.critical;
   if (!Number.isFinite(at)||at<notBefore-1000||at>Date.now()+300000||

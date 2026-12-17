@@ -20,7 +20,7 @@ export function runtimePath(value) {
   if(!packageStat.isFile()||packageStat.isSymbolicLink()||createHash('sha256').update(packageBytes).digest('hex')!==manifest.packageSha256)
     throw new Error('runtime_integrity_mismatch');
   const pkg = JSON.parse(packageBytes.toString('utf8'));
-  if (pkg.name !== 'caelo' || pkg.version !== '0.1.7') throw new Error('pinned_runtime_required');
+  if (pkg.name !== 'caelo' || pkg.version !== '0.1.8') throw new Error('pinned_runtime_required');
   const root=path.dirname(path.dirname(entry));
   const actual=['bin','lib'].flatMap(folder=>moduleFiles(root,folder)).sort();
   const expected=Object.keys(manifest.files).sort();

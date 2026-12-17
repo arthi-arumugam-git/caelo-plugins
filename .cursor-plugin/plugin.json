@@ -1,7 +1,7 @@
 {
   "name": "caelo",
   "displayName": "Caelo",
-  "version": "0.1.7",
+  "version": "1.0.1",
   "description": "Run Caelo's project scanner through MCP.",
   "author": {
     "name": "Irth Labs"

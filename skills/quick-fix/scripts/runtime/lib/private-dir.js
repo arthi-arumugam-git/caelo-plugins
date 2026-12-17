@@ -37,6 +37,9 @@ export function privateDir(dir, root, label, fail) {
       cwd: path.dirname(process.execPath), env: { ...process.env, CAELO_PRIVATE_PLAN_DIR: dir, CAELO_NEW_PLAN_DIR: created ? "yes" : "no" },
       timeout: 10_000, windowsHide: true, stdio: "ignore",
     });
+    if (check.error || check.signal || check.status === null) {
+      fail(`${label}: Windows permissions could not be verified${check.error?.code === "ETIMEDOUT" ? " within 10 seconds" : ""}. Cannot continue without verifying private state permissions. Try again when the system is less busy.`);
+    }
     if (check.status !== 0) fail(`${label} must be private to your Windows user.`);
   } else if (st.uid !== process.getuid() || (st.mode & 0o077)) fail(`${label} must be private to your user.`);
 }

@@ -279,6 +279,15 @@ function checkStuck({ blocked }, include) {
   if (stuck) fail(`Number ${stuck.n} cannot be applied now. ${stuck.blocked} Nothing was changed. ${stuck.help}`);
 }
 
+// Resolve bulk approval under the project lock, before grant lookup and again before writing.
+// Name safe edits too, so an older grant cannot silently drop part of the requested batch.
+function selection(plan, include, all) {
+  if (all === undefined) return include;
+  if (!plan.id || all !== plan.id || plan.status !== "completed" || include.length)
+    fail("The preview changed or is incomplete. Nothing was changed. Run caelo --fix again to review the current plan.");
+  return plan.items.filter((item) => item.tier === "safe" || item.tier === "review").map((item) => item.n);
+}
+
 function choose({ items, done, blocked }, include) {
   checkStuck({ blocked }, include);
   for (const n of include) {
@@ -347,7 +356,7 @@ function whyNot(draft, chosen, changes, scan) {
  * limits the apply to the changes of the plan with that digest, which a grant can have been bought for earlier.
  * Throws when it refuses to start. A fix that fails its check is undone and returned with rolledBack: true.
  */
-export function applyPlan(target, { fixers = [], include = [], authorize, dir } = {}) {
+export function applyPlan(target, { fixers = [], include = [], all, authorize, dir } = {}) {
   const root = projectRoot(target);
   const state = openState(root, dir);
   return withLock(state.lock, () => {
@@ -356,6 +365,7 @@ export function applyPlan(target, { fixers = [], include = [], authorize, dir } 
     let draft = draftPlan(root, fixers, undefined, { record: boughtRecord(state) });
     let plan = publish(draft, salt, state.folderId);
     if (plan.status !== "completed") fail("The scan is incomplete, so a fix could not be checked. Nothing was changed. Run caelo <path> to see the coverage gaps.");
+    include = selection(plan, include, all);
     let wanted = choose(draft, include);
     let chosen = wanted;
     const covers = (digest) => {
@@ -374,6 +384,8 @@ export function applyPlan(target, { fixers = [], include = [], authorize, dir } 
         if (!sameNumbers(draft.project, draft, mine, include)) fail("The project changed since you bought this plan. The grant is valid and your changes are saved, but their numbers may differ from the last preview. Nothing was changed. Preview again, then apply with the same grant.");
         draft = mine;
         plan = publish(draft, salt, state.folderId);
+        // An older purchase can reorder or re-anchor edits. Never extend bulk approval to a different preview.
+        if (all !== undefined) selection(plan, [], all);
         wanted = choose(draft, include);
       }
       chosen = covered(state, wanted, include);
@@ -403,9 +415,14 @@ export function applyPlan(target, { fixers = [], include = [], authorize, dir } 
     }
     // The fix is kept, but a copy of the key can be in a place the scanner skips, such as an old build.
     const marks = chosen.flatMap((i) => i.findings).flatMap((f) => keyMarks(draft.project.scannedText(f.file), f, salt));
-    let copies = [];
-    try { copies = [...new Set([...findKeys(openProject(root), marks, salt).found.values()].flat())]; } catch { /* the apply is done, and this is only advice */ }
+    let copies = [], unsearched = [];
+    try {
+      const search = findKeys(openProject(root), marks, salt);
+      copies = [...new Set([...search.found.values()].flat())];
+      unsearched = search.skipped;
+    } catch { unsearched = ["part of the project"]; } // the apply is done, and this is only advice
     const steps = copies.length ? [`A key from these changes is still in ${copies.slice(0, 5).join(", ")}${copies.length > 5 ? ` and ${copies.length - 5} more files` : ""}. Rebuild or delete ${copies.length > 1 ? "these files" : "this file"}.`] : [];
+    if (unsearched.length) steps.push(`Caelo could not search every file for old key copies, for example ${unsearched.slice(0, 3).join(", ")}. Their removal remains unproven.`);
     const open = new Set(plan.unfixed.map((f) => `${f.ruleId}|${f.file}`));
     const listed = (list) => plan.items.filter((i) => list.some((c) => c.n === i.n));
     const skipped = listed(wanted.filter((i) => !chosen.includes(i)));
@@ -419,13 +436,15 @@ export function applyPlan(target, { fixers = [], include = [], authorize, dir } 
  * then saved plans from newest to oldest. The one bought last goes to the end when it does not have the wanted
  * changes, so that it cannot hide a later purchase. Interrupted work is put back first, as applyPlan would do.
  */
-export function purchaseClaims(target, { fixers = [], include = [], dir } = {}) {
+export function purchaseClaims(target, { fixers = [], include = [], all, dir } = {}) {
   const root = projectRoot(target);
   const state = openState(root, dir);
   return withLock(state.lock, () => {
     const recovered = restore(root, state, { onlyUnfinished: true }) !== null;
     const draft = draftPlan(root, fixers, undefined, { record: boughtRecord(state) });
-    const { digest } = publish(draft, readSalt(state), state.folderId);
+    const plan = publish(draft, readSalt(state), state.folderId);
+    const { digest } = plan;
+    include = selection(plan, include, all);
     const wanted = choose(draft, include);
     const last = boughtDigest(state);
     const fits = include.length ? wanted.every((i) => i.bought || !include.includes(i.n)) : wanted.some((i) => i.bought);

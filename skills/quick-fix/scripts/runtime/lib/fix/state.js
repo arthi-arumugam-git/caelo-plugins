@@ -50,24 +50,34 @@ function projectOf(dir, root) {
   const same = known.find((w) => w.id === id) ?? known.find((w) => w.root === root && inode(w.id) === inode(id));
   if (same) {
     if (same.root !== root || same.id !== id) writePrivate(at(same.key), JSON.stringify({ root, id, born, first: same.first }));
-    return { key: same.key, folderId: same.first };
+    return { key: same.key, folderId: same.first, born };
   }
   // Some disks have no lasting folder numbers. Undo still works there, because it compares the files themselves.
   // A purchase does not, because nothing tells the folder from a copy.
   const likely = known.find((w) => w.root === root);
-  if (likely) return { key: likely.key, folderId: id };
+  if (likely) return { key: likely.key, folderId: id, born };
   const key = fs.existsSync(at(sha(root))) ? sha(`${root}\0${id}\0${born}`) : sha(root);
   writePrivate(at(key), JSON.stringify({ root, id, born, first: id }));
-  return { key, folderId: id };
+  return { key, folderId: id, born };
+}
+
+// A checkout can be replaced without deleting its parent folder. Bind new offers
+// to the local Git marker too. No Git command, remote URL or file content needed.
+// Ordinary commits/branch switches keep the marker. Never follow a link here.
+function checkoutId(root, folder, born) {
+  const git = fs.lstatSync(path.join(root, ".git"), { bigint: true, throwIfNoEntry: false });
+  const marker = git ? [git.isDirectory() ? "dir" : "file", String(git.ino), String(git.birthtimeNs)] : null;
+  return "checkout:" + sha(JSON.stringify([folder, born, marker]));
 }
 
 export function openState(root, dir = stateDir()) {
   privateDir(dir, root, "Caelo's private folder", fail);
   tidy(dir);
-  const { key, folderId } = projectOf(dir, root);
+  const { key, folderId: legacyId, born } = projectOf(dir, root);
+  const folderId = checkoutId(root, legacyId, born);
   const at = (name) => path.join(dir, `fix-${key}.${name}`);
   // Quick Fix uses the same lock name, so the two can never write to one project at once.
-  return { dir, root, key, folderId, offers: `fix-offer-${key.slice(0, 16)}-`, bought: at("bought"), lock: path.join(dir, sha(root) + ".lock"),
+  return { dir, root, key, folderId, legacyId, offers: `fix-offer-${key.slice(0, 16)}-`, bought: at("bought"), lock: path.join(dir, sha(root) + ".lock"),
     pending: at("pending"), last: at("last"), restoring: at("restoring"), applying: at("applying"), undoing: at("undoing"), copies: at("copies") };
 }
 
@@ -143,7 +153,8 @@ export function loadOffer(state, digest) {
   }
   if (sha(data.bytes) !== digest) fail("The saved copy of this plan was changed or is damaged, so the grant does not cover it. Nothing was changed.");
   const record = JSON.parse(data.bytes.toString("utf8"));
-  if (record.rootId !== state.folderId) fail(ONE_FOLDER);
+  // Existing purchases signed the physical folder ID only. Honor their original terms.
+  if (record.rootId !== state.folderId && record.rootId !== state.legacyId) fail(ONE_FOLDER);
   return record;
 }
 

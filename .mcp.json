@@ -4,7 +4,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "caelo@0.1.7",
+        "caelo@0.1.8",
         "--mcp"
       ]
     }
