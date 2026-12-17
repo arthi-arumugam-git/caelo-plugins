@@ -7,16 +7,16 @@
   "plugins": [
     {
       "name": "caelo",
-      "description": "Check a local project for exposed keys, risky database rules and AI spending risks. Preview supported fixes and rescan after changes.",
+      "description": "Scan a local project with Caelo by Irth Labs. Preview fixes for free, apply approved Quick Fix repairs or set up Guard with existing access.",
       "source": "./",
       "category": "security"
     },
     {
       "name": "caelo-report-review",
-      "description": "Triage a redacted Caelo report in chat and draft a verification checklist. Uses only the text you share.",
+      "description": "Caelo by Irth Labs for supplied reports only. Triage redacted findings and draft a verification checklist.",
       "source": "./report-review",
       "category": "security"
     }
   ],
-  "description": "Local project checks and repair previews from Irth Labs."
+  "description": "Caelo by Irth Labs"
 }

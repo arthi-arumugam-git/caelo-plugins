@@ -9,7 +9,13 @@
   "homepage": "https://caelo.sh",
   "repository": "https://github.com/arthi-arumugam-git/caelo-plugins",
   "logo": "assets/icon.png",
-  "keywords": ["caelo", "mcp", "developer-tools", "security", "code-review"],
-  "skills": "./skills/",
+  "keywords": [
+    "caelo",
+    "mcp",
+    "developer-tools",
+    "security",
+    "code-review"
+  ],
+  "skills": "./scanner-skills/",
   "mcpServers": "./.mcp.json"
 }

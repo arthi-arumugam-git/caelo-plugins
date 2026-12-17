@@ -1,13 +1,14 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "caelo",
-  "version": "0.1.7",
-  "description": "Check a local project for exposed keys, risky database rules and AI spending risks. Preview supported fixes and rescan after changes.",
+  "version": "1.0.0",
+  "description": "Scan a local project with Caelo by Irth Labs. Preview fixes for free, apply approved Quick Fix repairs or set up Guard with existing access.",
   "author": {
     "name": "Irth Labs",
-    "url": "https://www.irthlabs.com"
+    "url": "https://www.irthlabs.com",
+    "email": "arthi@caelo.sh"
   },
-  "homepage": "https://caelo.sh",
+  "homepage": "https://caelo.sh/#pricing",
   "repository": "https://github.com/arthi-arumugam-git/caelo-plugins",
   "license": "MIT",
   "keywords": [
@@ -21,22 +22,24 @@
     "com.openai": {
       "interface": {
         "displayName": "Caelo",
-        "shortDescription": "Check an AI-built app before it ships",
-        "longDescription": "Check a local project for exposed keys, risky database rules and AI spending risks. Preview supported fixes and rescan after changes.",
+        "shortDescription": "Scan, repair and monitor a project",
+        "longDescription": "Scan a local project with Caelo by Irth Labs. Preview fixes for free, apply approved Quick Fix repairs or set up Guard with existing access.",
         "developerName": "Irth Labs",
         "category": "Developer Tools",
         "capabilities": [
-          "Read"
+          "Read",
+          "Write"
         ],
         "brandColor": "#081A48",
         "logo": "./assets/icon.png",
         "websiteURL": "https://caelo.sh",
         "defaultPrompt": [
-          "Check this project for exposed keys and risky database rules.",
-          "Preview the supported fixes for this project.",
-          "Summarize the scan coverage without file paths."
+          "Scan this project without changing it.",
+          "Preview my Quick Fix plan and wait for my approval.",
+          "Check whether Guard compared this pull request."
         ]
-      }
+      },
+      "requires_local_executor": true
     }
   }
 }

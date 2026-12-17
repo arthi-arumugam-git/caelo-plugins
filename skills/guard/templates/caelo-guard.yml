@@ -1,0 +1,95 @@
+name: Caelo Guard paid comparison
+on:
+  push:
+  workflow_run:
+    workflows: [Caelo Guard PR preview]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Pull request number explicitly approved for review
+        required: true
+        type: string
+      expected_head_sha:
+        description: Full head SHA explicitly approved for this manual review
+        required: true
+        type: string
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  compare:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Install the pinned scanner outside all checkouts
+        working-directory: ${{ runner.temp }}
+        run: npm install --prefix "$RUNNER_TEMP/caelo-paid-runtime" --ignore-scripts --no-audit --no-fund --save-exact --registry https://registry.npmjs.org caelo@0.1.7
+      - name: Load trusted helper code only from the default branch
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          path: trusted-guard-config
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Validate event and immutable comparison SHAs
+        id: context
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node trusted-guard-config/.github/caelo-guard/context.mjs
+      - name: Load head as data without project scripts or dependencies
+        if: steps.context.outputs.should_run == 'true'
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ steps.context.outputs.head_ref }}
+          path: guard-head
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Load the immutable comparison point as data
+        if: steps.context.outputs.should_run == 'true'
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ steps.context.outputs.base_sha }}
+          path: guard-base
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Paid Guard comparison with evidence validation
+        if: steps.context.outputs.should_run == 'true'
+        env:
+          CAELO_GUARD_TOKEN: ${{ secrets.CAELO_GUARD_TOKEN }}
+        run: |
+          node trusted-guard-config/.github/caelo-guard/run-ci.mjs \
+            --cli "$RUNNER_TEMP/caelo-paid-runtime/node_modules/caelo/bin/caelo.js" \
+            --head "$GITHUB_WORKSPACE/guard-head" \
+            --base "$GITHUB_WORKSPACE/guard-base" \
+            --head-sha "${{ steps.context.outputs.head_sha }}" \
+            --base-sha "${{ steps.context.outputs.base_sha }}" \
+            --evidence "$RUNNER_TEMP/caelo-guard-evidence.json" > "$RUNNER_TEMP/caelo-guard-result.json"
+      - name: Publish only safe comparison counts in the job summary
+        if: always() && steps.context.outputs.should_run == 'true'
+        run: |
+          if [ -f "$RUNNER_TEMP/caelo-guard-result.json" ]; then
+            cat "$RUNNER_TEMP/caelo-guard-result.json" >> "$GITHUB_STEP_SUMMARY"
+          else
+            printf '%s\n' 'Guard comparison is unconfirmed. No verified result is available.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Explain a skipped paid comparison
+        if: steps.context.outputs.should_run != 'true'
+        run: printf '%s\n' 'No paid comparison completed. Check context validation. Fork reviews require an explicitly approved manual run with an exact head SHA.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Save only sanitized counts for verification
+        if: always() && steps.context.outputs.should_run == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: caelo-guard-counts
+          path: |
+            ${{ runner.temp }}/caelo-guard-evidence.json
+            ${{ runner.temp }}/caelo-guard-result.json
+          if-no-files-found: error
+          retention-days: 7

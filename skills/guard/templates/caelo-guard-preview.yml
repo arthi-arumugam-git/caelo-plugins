@@ -1,0 +1,28 @@
+name: Caelo Guard PR preview
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  local-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Install the scanner outside the project
+        working-directory: ${{ runner.temp }}
+        run: npm install --prefix "$RUNNER_TEMP/caelo-preview-runtime" --ignore-scripts --no-audit --no-fund --save-exact --registry https://registry.npmjs.org caelo@0.1.7
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Run a token-free advisory scan
+        run: |
+          node "$RUNNER_TEMP/caelo-preview-runtime/node_modules/caelo/bin/caelo.js" . > "$RUNNER_TEMP/caelo-preview.txt" 2>&1
+      - name: State the preview scope
+        if: always()
+        run: |
+          printf '%s\n' 'Local advisory preview only. No Guard token is provided to this workflow. The separate trusted workflow handles eligible paid comparisons.' >> "$GITHUB_STEP_SUMMARY"

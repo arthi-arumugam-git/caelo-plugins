@@ -1,10 +1,22 @@
 # Caelo
 
-Check a project for exposed API keys, browser-visible secrets, risky Supabase or Firebase rules and common AI cost risks. The free scanner runs locally. Ask for a repair preview or a rescan without editing project files.
+**By [Irth Labs](https://www.irthlabs.com)**
+
+Scan your project for exposed keys, risky database rules and avoidable AI costs. Start with a free scan. When you need a repair or ongoing monitoring, [choose your tier on caelo.sh](https://caelo.sh/#pricing). Use one local plugin for all three workflows.
+
+| Tier | What you can ask Caelo to do |
+| --- | --- |
+| Free | Scan your local project, preview supported changes and rescan. |
+| Quick Fix, $39 once | Apply the approved fixes in one plan for one project, verify the changes and undo the last application. |
+| Guard, $249 per month | Set up comparisons for pushes and pull requests in up to five GitHub repositories. |
+
+Choose **Claude Code, Codex or GitHub Copilot CLI** below for the complete local plugin. It requires Node.js 18 or newer, Git and a trusted shell. Sign in privately at [Caelo](https://caelo.sh/account). Quick Fix needs a matching signed grant and explicit approval of the changes. Guard needs an active subscription, [repository setup](https://caelo.sh/guard/setup) and a GitHub Actions secret. Never paste keys, sign-in codes or payment details into chat.
+
+The Claude directory edition reviews pasted reports only. The desktop MCP bundle, Cursor scanner and generic MCP configurations provide read-only tools. A paid account does not add shell access to those clients.
 
 ## Claude Desktop
 
-[Download Caelo 0.1.7](https://raw.githubusercontent.com/arthi-arumugam-git/caelo-plugins/8e443719871f18777809a66887fee0b90d085877/caelo-0.1.7.mcpb) and check the [SHA-256 digest](https://github.com/arthi-arumugam-git/caelo-plugins/blob/8e443719871f18777809a66887fee0b90d085877/SHA256SUMS). Open the bundle in Claude Desktop and review the permissions. The download is unsigned. Follow your organization?s extension policy.
+[Download Caelo 0.1.7](https://raw.githubusercontent.com/arthi-arumugam-git/caelo-plugins/8e443719871f18777809a66887fee0b90d085877/caelo-0.1.7.mcpb) and check the [SHA-256 digest](https://github.com/arthi-arumugam-git/caelo-plugins/blob/8e443719871f18777809a66887fee0b90d085877/SHA256SUMS). Open the bundle in Claude Desktop and review the permissions. The download is unsigned. Follow your organization's extension policy.
 
 ## GitHub Copilot CLI
 
@@ -24,9 +36,9 @@ Run these commands in Claude Code.
 
 Restart the session after installation. Ask "Use Caelo to check this project. Explain the highest-priority finding without showing any credentials."
 
-## Caelo Report Review
+## Claude directory
 
-For a conversation about a redacted report, install this separate companion in Claude Code. It works from pasted text without access to your project.
+[Add Caelo in Claude](https://claude.ai/customize/plugins/id/12e4d94c-db0c-479c-a155-d103a8c63c7a%40anthropic-plugin-directory?via=directory) to review a redacted report without project access. The alternative Claude Code command for this text-only edition is below.
 
 ~~~
 /plugin install caelo-report-review --marketplace arthi-arumugam-git/caelo-plugins
@@ -61,7 +73,7 @@ npx -y caelo@0.1.7 --mcp
 
 For a standalone terminal scan, run `npx caelo@0.1.7 .` in your project directory. No Caelo account, subscription or API key is required to scan.
 
-## Tools
+## Read-only MCP tools
 
 | Tool | What you get |
 | --- | --- |
@@ -69,6 +81,10 @@ For a standalone terminal scan, run `npx caelo@0.1.7 .` in your project director
 | plan_fixes | A preview of supported changes and a plan identifier |
 | verify_fixes | A rescan with a comparison to the earlier plan |
 | passport_summary | Coverage and finding counts without file paths |
+
+## Local actions and privacy
+
+The local plugin includes [Quick Fix](skills/quick-fix/SKILL.md) and [Guard](skills/guard/SKILL.md). Neither starts a subscription or makes a purchase. Quick Fix sends plan claims to the account service to check access and can edit approved files. Review the exact changes first. Guard can draft GitHub Actions workflows for your review. Once enabled, they run in your own CI. Review permissions before enabling any workflow or notification. Scanner and CLI version 0.1.7 are pinned separately from the plugin release.
 
 ## Data and limitations
 

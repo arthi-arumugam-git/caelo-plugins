@@ -1,8 +1,12 @@
-# Caelo Report Review
+# Caelo
 
-Caelo Report Review by Irth Labs helps interpret a redacted Caelo report supplied in the conversation. It produces finding priorities, a verification checklist and a client handoff from the evidence the user provides.
+Caelo by Irth Labs helps interpret a redacted Caelo report supplied in the conversation. It produces finding priorities, a verification checklist and a client handoff from the evidence the user provides.
 
 This is an instruction-only companion. It contains one skill and no scanner, executable code, connector, MCP server, hook or external integration. It does not read project files, run commands or verify live systems. The Caelo scanner is a separate product. No account or local runtime is required for this report-review skill.
+
+## Project tools
+
+The [Caelo website](https://caelo.sh/#pricing) lists the available tiers for local scans, project repairs and repository monitoring. Choose and manage a tier there. This Claude directory edition reviews supplied text for free. Changing your tier does not give it access to your files.
 
 ## Install in Claude Code
 

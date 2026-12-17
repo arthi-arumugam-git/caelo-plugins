@@ -1,12 +1,13 @@
 {
   "name": "caelo",
-  "version": "0.1.7",
-  "description": "Check a local project for exposed keys, risky database rules and AI spending risks. Preview supported fixes and rescan after changes.",
+  "version": "1.0.0",
+  "description": "Scan a local project with Caelo by Irth Labs. Preview fixes for free, apply approved Quick Fix repairs or set up Guard with existing access.",
   "author": {
     "name": "Irth Labs",
-    "url": "https://www.irthlabs.com"
+    "url": "https://www.irthlabs.com",
+    "email": "arthi@caelo.sh"
   },
-  "homepage": "https://caelo.sh",
+  "homepage": "https://caelo.sh/#pricing",
   "repository": "https://github.com/arthi-arumugam-git/caelo-plugins",
   "license": "MIT",
   "keywords": [
@@ -19,7 +20,9 @@
   "icon": "./assets/icon.png",
   "network": {
     "hosts": [
-      "registry.npmjs.org"
+      "registry.npmjs.org",
+      "caelo.sh"
     ]
-  }
+  },
+  "displayName": "Caelo"
 }
