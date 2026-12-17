@@ -1,0 +1,15 @@
+{
+  "name": "caelo",
+  "displayName": "Caelo",
+  "version": "0.1.7",
+  "description": "Run Caelo's project scanner through MCP.",
+  "author": {
+    "name": "Irth Labs"
+  },
+  "homepage": "https://caelo.sh",
+  "repository": "https://github.com/arthi-arumugam-git/caelo-plugins",
+  "logo": "assets/icon.png",
+  "keywords": ["caelo", "mcp", "developer-tools", "security", "code-review"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

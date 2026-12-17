@@ -1,0 +1,11 @@
+{
+  "name": "caelo",
+  "version": "0.1.7",
+  "description": "Run Caelo's project scanner through MCP.",
+  "mcpServers": {
+    "caelo": {
+      "command": "npx",
+      "args": ["-y", "caelo@0.1.7", "--mcp"]
+    }
+  }
+}

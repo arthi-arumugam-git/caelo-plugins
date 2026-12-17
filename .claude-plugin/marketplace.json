@@ -1,0 +1,16 @@
+{
+  "name": "irth-labs",
+  "owner": {
+    "name": "Irth Labs",
+    "url": "https://www.irthlabs.com"
+  },
+  "plugins": [
+    {
+      "name": "caelo",
+      "description": "Check a local project for exposed keys, risky database rules and AI spending risks. Preview supported fixes and rescan after changes.",
+      "source": "./",
+      "category": "security"
+    }
+  ],
+  "description": "Local project checks and repair previews from Irth Labs."
+}

@@ -1,0 +1,25 @@
+{
+  "name": "caelo",
+  "version": "0.1.7",
+  "description": "Check a local project for exposed keys, risky database rules and AI spending risks. Preview supported fixes and rescan after changes.",
+  "author": {
+    "name": "Irth Labs",
+    "url": "https://www.irthlabs.com"
+  },
+  "homepage": "https://caelo.sh",
+  "repository": "https://github.com/arthi-arumugam-git/caelo-plugins",
+  "license": "MIT",
+  "keywords": [
+    "security",
+    "developer-tools",
+    "supabase",
+    "firebase",
+    "secrets"
+  ],
+  "icon": "./assets/icon.png",
+  "network": {
+    "hosts": [
+      "registry.npmjs.org"
+    ]
+  }
+}
