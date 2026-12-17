@@ -1,0 +1,26 @@
+{
+  "name": "caelo-report-review",
+  "version": "1.0.0",
+  "description": "Review redacted Caelo reports, prioritize findings and prepare verification checklists and client handoffs from supplied text.",
+  "author": {
+    "name": "Irth Labs",
+    "email": "arthi@irthlabs.com",
+    "url": "https://caelo.sh"
+  },
+  "homepage": "https://caelo.sh",
+  "repository": "https://github.com/arthi-arumugam-git/caelo-plugins",
+  "license": "MIT",
+  "keywords": [
+    "security",
+    "code-review",
+    "report-review",
+    "triage",
+    "verification"
+  ],
+  "displayName": "Caelo Report Review",
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://github.com/arthi-arumugam-git/caelo-plugins/tree/main/report-review",
+  "supportUrl": "https://github.com/arthi-arumugam-git/caelo-plugins/issues",
+  "privacyPolicyUrl": "https://www.irthlabs.com/privacy",
+  "termsOfServiceUrl": "https://www.irthlabs.com/terms"
+}

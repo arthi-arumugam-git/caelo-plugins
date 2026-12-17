@@ -10,6 +10,12 @@
       "description": "Check a local project for exposed keys, risky database rules and AI spending risks. Preview supported fixes and rescan after changes.",
       "source": "./",
       "category": "security"
+    },
+    {
+      "name": "caelo-report-review",
+      "description": "Triage a redacted Caelo report in chat and draft a verification checklist. Uses only the text you share.",
+      "source": "./report-review",
+      "category": "security"
     }
   ],
   "description": "Local project checks and repair previews from Irth Labs."

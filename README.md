@@ -13,6 +13,14 @@ Run these commands in Claude Code.
 
 Restart the session after installation. Ask "Use Caelo to check this project. Explain the highest-priority finding without showing any credentials."
 
+## Caelo Report Review
+
+For a conversation about a redacted report, install this separate companion in Claude Code. It works from pasted text without access to your project.
+
+~~~
+/plugin install caelo-report-review --marketplace arthi-arumugam-git/caelo-plugins
+~~~
+
 ## Gemini CLI
 
 ~~~sh
@@ -25,9 +33,10 @@ Review the requested access and restart Gemini after installation.
 
 ~~~sh
 codex plugin marketplace add arthi-arumugam-git/caelo-plugins
+codex plugin install caelo@irth-labs
 ~~~
 
-Open the Irth Labs marketplace and select Caelo. This repository provides a direct install separately from any store review.
+This repository provides a direct install separately from any store review.
 
 ## Other clients
 
