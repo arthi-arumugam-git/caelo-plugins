@@ -1,13 +1,13 @@
 {
   "name": "caelo",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Scan a local project with Caelo by Irth Labs. Preview fixes for free, apply approved Quick Fix repairs or set up Guard with existing access.",
   "mcpServers": {
     "caelo": {
       "command": "npx",
       "args": [
         "-y",
-        "caelo@0.1.8",
+        "caelo@0.1.9",
         "--mcp"
       ]
     }

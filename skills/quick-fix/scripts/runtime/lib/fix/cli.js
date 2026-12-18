@@ -6,6 +6,7 @@ import { applyPlan, buildPlan, purchaseClaims, undo } from "./engine.js";
 import { evidenceFile, repairReceipt } from "./evidence.js";
 import { loadFixers } from "./load.js";
 import { FIX_RELEASE, grantAuthorizer } from "./release.js";
+import { inCi } from "../after-scan.js";
 
 const OFF = FIX_RELEASE.enabled === true ? "" : " (not available yet)";
 export const FIX_USAGE = `usage:
@@ -159,7 +160,11 @@ export function formatResult(result, target, { simple = false } = {}) {
 /** Read one response without closing or detaching stdin before the next prompt. */
 async function readResponse(stream, hidden = false) {
   const tty = hidden && stream.isTTY === true;
-  if (tty) { stream.setRawMode(true); process.stderr.write("Paste the grant for this plan and press Enter. Input is hidden.\n"); }
+  const wasRaw = stream.isRaw === true;
+  if (tty) {
+    stream.setRawMode(true);
+    process.stderr.write("Paste the grant for this plan and press Enter. Input is hidden.\n");
+  }
   let value = "";
   try {
     for await (const chunk of stream.iterator({ destroyOnReturn: false })) {
@@ -172,7 +177,7 @@ async function readResponse(stream, hidden = false) {
       }
     }
     return value;
-  } finally { if (tty && !stream.destroyed) { stream.setRawMode(false); stream.pause(); } }
+  } finally { if (tty && !stream.destroyed) { stream.setRawMode(wasRaw); stream.pause(); } }
 }
 
 const MAX_ASKED = 10;
@@ -180,8 +185,8 @@ const MAX_ASKED = 10;
  * In a signed-in terminal the paid grant comes from caelo.sh, as for --apply-fix. The server gets plan digests and
  * nothing else, and applyPlan checks the signature. Returns { grant, recovered }; no grant means: ask for it.
  */
-async function purchasedGrant(target, options) {
-  if (!process.stdin.isTTY) return {};
+async function purchasedGrant(target, options, interactive) {
+  if (!interactive) return {};
   const { loadSession } = await import("../account-store.js");
   const session = loadSession();
   if (!session) return {};
@@ -219,6 +224,7 @@ export async function runFix(argv, { interactive: requested = argv.length === 1 
   if (!args) { console.error(FIX_USAGE); return 64; }
   if (!existsSync(args.path) || !statSync(args.path).isDirectory()) { console.error(`not a directory: ${clean(args.path, 300)}`); return 64; }
   const print = (data, text) => console.log(args.json ? JSON.stringify({ schemaVersion: 1, caelo: VERSION, ...data }, null, 2) : text);
+  const terminal = !args.json && !inCi() && Boolean(process.stdin.isTTY && process.stdout.isTTY && process.stderr.isTTY);
   let receipt;
   try {
     if (args.receipt) receipt = evidenceFile(args.receipt, args.path);
@@ -238,11 +244,15 @@ export async function runFix(argv, { interactive: requested = argv.length === 1 
     if (!args.apply) {
       const enabled = FIX_RELEASE.enabled === true;
       const plan = buildPlan(args.path, { fixers, offer: enabled });
-      const interactive = enabled && requested && Boolean(process.stdin.isTTY && process.stdout.isTTY && process.stderr.isTTY);
+      const interactive = enabled && requested && terminal;
       print(plan, formatPlan(plan, args.path, { enabled, interactive }));
       const edits = plan.items.filter((i) => i.tier === "safe" || i.tier === "review");
-      if (!interactive || !plan.id || plan.status !== "completed" || !edits.length || !await confirmAll(edits))
+      if (!interactive || !plan.id || plan.status !== "completed" || !edits.length)
         return plan.counts.critical ? 1 : plan.status === "completed" ? 0 : 2;
+      if (!await confirmAll(edits)) {
+        console.error("Repair cancelled. No changes were applied.");
+        return plan.counts.critical ? 1 : 0;
+      }
       args.all = plan.id;
     }
     if (FIX_RELEASE.enabled !== true) {
@@ -250,8 +260,21 @@ export async function runFix(argv, { interactive: requested = argv.length === 1 
       return 2;
     }
     const options = { fixers, include: args.include ?? [], all: args.all };
-    const { grant, recovered } = await purchasedGrant(args.path, options);
-    const r = applyPlan(args.path, { ...options, authorize: grantAuthorizer(grant ?? await readResponse(process.stdin, true)) });
+    if (!terminal && process.stdin.isTTY) {
+      console.error("Noninteractive repair requires a grant on standard input. Pipe a grant or retry in an interactive terminal without --json.");
+      return 2;
+    }
+    const { grant, recovered } = await purchasedGrant(args.path, options, terminal);
+    let authorization = grant;
+    if (authorization === undefined) {
+      if (terminal) console.error("Already purchased? Run caelo login with the account you used to pay, then retry this command.\nYou can also recover your grant at https://caelo.sh/fix and paste it below. Press Enter to cancel.");
+      authorization = await readResponse(process.stdin, true);
+      if (!authorization) {
+        console.error("Repair cancelled. No changes were applied.");
+        return 2;
+      }
+    }
+    const r = applyPlan(args.path, { ...options, authorize: grantAuthorizer(authorization) });
     if (recovered) r.recovered = true;
     print(r, formatResult(r, args.path, { simple: requested }));
     receipt?.write(repairReceipt(r));

@@ -7,8 +7,10 @@ Scan your project for exposed keys, risky database rules and avoidable AI costs.
 | Tier | What you can ask Caelo to do |
 | --- | --- |
 | Free | Scan your local project, preview supported changes and rescan. |
-| Quick Fix, $39 once | Apply the approved fixes in one plan for one project, verify the changes and undo the last application. |
-| Guard, $249 per month | Monitor up to five repositories with an active account, trusted runner and approved inputs. Review code, billing, AI costs, journeys, configuration, backups, dependencies and incidents. |
+| Quick Fix, $39 once | Apply the approved fixes in one plan for one repository, verify the changes and undo the last application. |
+| Guard, $249 per month | Monitor one repository with an active account, trusted runner and approved inputs. Review code, billing, AI costs, journeys, configuration, backups, dependencies and incidents. |
+
+Each additional Quick Fix plan costs $39. Guard includes one repository. Additional repositories are planned at $99 per month each and cannot be purchased yet. [See the features](https://caelo.sh/features) or [watch the demo](https://caelo.sh/demo).
 
 Choose **Claude Code, Codex or GitHub Copilot CLI** below for the complete local plugin. It requires Node.js 18 or newer, Git and a trusted shell. Sign in privately at [Caelo](https://caelo.sh/account). Quick Fix needs a matching signed grant and explicit approval of the changes. Guard needs an active subscription, [repository setup](https://caelo.sh/guard/setup) and a GitHub Actions secret. Never paste keys, sign-in codes or payment details into chat.
 
@@ -16,7 +18,7 @@ The Claude directory edition reviews pasted reports only. The desktop MCP bundle
 
 ## Claude Desktop
 
-[Download Caelo 0.1.8](./caelo-0.1.8.mcpb) and check the [SHA-256 digest](./SHA256SUMS). Open the bundle in Claude Desktop and review the permissions. The download is unsigned. Follow your organization's extension policy.
+[Download Caelo 0.1.9](./caelo-0.1.9.mcpb) and check the [SHA-256 digest](./SHA256SUMS). Open the bundle in Claude Desktop and review the permissions. The download is unsigned. Follow your organization's extension policy.
 
 ## GitHub Copilot CLI
 
@@ -68,10 +70,10 @@ This repository provides a direct install separately from any store review.
 For a client that supports local MCP servers, use the configuration in [.mcp.json](.mcp.json). The server uses Node.js 18 or newer and npm. Run it with the command below.
 
 ~~~sh
-npx -y caelo@0.1.8 --mcp
+npx -y caelo@0.1.9 --mcp
 ~~~
 
-For a standalone terminal scan, run `npx caelo@0.1.8 .` in your project directory. No Caelo account, subscription or API key is required to scan.
+For a standalone terminal scan, run `npx caelo@0.1.9 .` in your project directory. No Caelo account, subscription or API key is required to scan.
 
 ## Read-only MCP tools
 
@@ -85,7 +87,7 @@ For a standalone terminal scan, run `npx caelo@0.1.8 .` in your project director
 
 ## Local actions and privacy
 
-The local plugin includes [Quick Fix](skills/quick-fix/SKILL.md) and [Guard](skills/guard/SKILL.md). Neither starts a subscription or makes a purchase. Quick Fix sends plan claims to the account service to check access and can edit approved files. Review the exact changes first. Guard can draft GitHub Actions workflows for your review. Once enabled, they run in your own CI. Review permissions before enabling any workflow or notification. Scanner and CLI version 0.1.8 are pinned separately from plugin release 1.0.1. The MCP policy tool drafts configuration only. Paid repairs and operational monitoring require the approved local shell commands, account access and runner setup.
+The local plugin includes [Quick Fix](skills/quick-fix/SKILL.md) and [Guard](skills/guard/SKILL.md). Neither starts a subscription or makes a purchase. Quick Fix sends plan claims to the account service to check access and can edit approved files. Review the exact changes first. Guard can draft GitHub Actions workflows for your review. Once enabled, they run in your own CI. Review permissions before enabling any workflow or notification. Scanner and CLI version 0.1.9 are pinned separately from plugin release 1.0.2. The MCP policy tool drafts configuration only. Paid repairs and operational monitoring require the approved local shell commands, account access and runner setup.
 
 ## Data and limitations
 

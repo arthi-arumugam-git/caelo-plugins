@@ -1,18 +1,18 @@
-# Caelo 0.1.8 candidate runtime
+# Caelo 0.1.9 runtime
 
-These modules match the local 0.1.8 release candidate. Publication requires the same package bytes and a verified registry install. Developer is Irth Labs. The private package marker selects ES modules.
+These modules match the published caelo@0.1.9 package by Irth Labs. The private package marker selects ES modules.
 
 ~~~
 b508361c031fbc6e0d4f065e4b8b44c8e43bd1bbeee7e7abc53ba2d5e87d8e57  lib/access-rules.js
 c5e641f6b00fb3b0a557d7f51bc6bc3048758ed1c8ee2019c542285afdcdbbe2  lib/account-api.js
-1eee5e9cd7aaa3f56176efab565af5e4423a353c1e947c89e512e2204a540974  lib/account-cli.js
+586f346e526b9fd15e485e0e1776edc90e48bda56c6215f4ea1ec0974f5094bf  lib/account-cli.js
 11afa3a1276bd885ba48cca8115ad2121fd3620e228a6c33b3e5a0812e744bc9  lib/account-release.js
-93295441ef207bb123b5bb2caa7a04babc6dd2380114d0764494b35d07e94a4d  lib/account-store.js
+85f36aa674fdfd439bf6e76a507b2af7bfeeccf89018ffde6004b66f086cca88  lib/account-store.js
 3f8e6605ba2a16401fd177e6989d1aedc7a5cb6981c1b63a49e306f561d5c3fe  lib/accounting.js
-94f4ebea0e06de68f42314a9b42c80d9a2ce30c1364fe9e225ef848650b41a08  lib/after-scan.js
+095b602fcf4e32cfd1a069fc95ffec80e41d1ad41002aa208eb59ec928b783f0  lib/after-scan.js
 e5e3d7697a618ce02a3634b42b3e4e3b7cfeb238887f92bacba000b1dca44a5a  lib/candidate-rules.js
-af354ec93149c2773a5a39e0cac3605ea716418a5287c99ed395ab20fd25327f  lib/connect.js
-cb8d62c1df8f20db122016669c7f441ef12165641414fadbd762f373b206c2b5  lib/fix/cli.js
+56cdd5761f4f4bf99f2222a3401f8566f2a4c0b81868f2a3cd9ef1df5f318382  lib/connect.js
+f4aca473e66eba63eb27d45fd6b997691fed129da991f8c918c7a8c3058d294f  lib/fix/cli.js
 84da4b7272865fef17963f3a6d38c61bc394aa1fce2f4ee8b0565a8615d6dea8  lib/fix/code-spend.js
 b2cc13ce99b965e79bcec8569822c44d73b2454ff34de5572ab81babd8ba2a3b  lib/fix/code-text.js
 2162195f5cc6db2a07e12db412fb99d0491a4c331820045744c00bf192726f20  lib/fix/code-timeout.js
@@ -55,7 +55,7 @@ ffe29b2efb113b13cdf23e532890471804cfbb460e4eb6bf2d84b4137e07390a  lib/passport-s
 07f0442063975af18222020fc1e9fa5d2b46b5a99ba3148cce497c0316135426  lib/passport.js
 599f8afadef9b6cc18ff6a7e2cdda298f47ce28f8b6bf15048be052dcfe35964  lib/private-dir.js
 58994d705a74529c4d9c9eb448e0b4597ada21738f48b5f96765e462cc2c157f  lib/project-kind.js
-5084c34897dcff5d78c155252120d036c70e6b8c9681fd005764fcc314faa6b9  lib/quick-fix-cli.js
+e850fc4e65fb7d84ca42ee2908d5d5ed96fd21f24d47114c596167965c9cb79a  lib/quick-fix-cli.js
 529e2a9f09a07490bcf221dc54235b11c655ae1716e8c2c770eadf97afd1bc6c  lib/quick-fix-release.js
 34786c5a2f11de5ae68dbfbf3c9729a995585ba1882078c93f70a0762322769c  lib/quick-fix.js
 769bc0930b596c93da082933ad4dd0628bce6f3102de8680caa53bed57203b6d  lib/recall-rules.js
@@ -64,5 +64,5 @@ e150be7c82addabdecbf9d8d41256e86345f0a03a7164c81a66408f509d9d3d9  lib/rules.js
 aaafc8e56a3eaa1c8bb5b16b331f753522308a297074c5d134cf4a7f2f1a465f  lib/scan.js
 75341cea4262aadb6b878d20301e3402cc95f5bbd92703e0875f12a4ae2209ad  lib/version.js
 add79c3db2bbc156a22d5eab2a831feb87bb38dab78a6f9f82d9bda16f46cb6c  LICENSE
-9f3430cbeba5267ac75d9e47d2ed941f666d71edd1c2359c3f57f612e9f3e123  package.json
+8a81f08682f889a0df8799633aa9bbdba2934d3beada7ca1fd9222aad68cf7d1  package.json
 ~~~

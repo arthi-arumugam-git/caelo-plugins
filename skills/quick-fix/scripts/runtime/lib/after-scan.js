@@ -17,8 +17,8 @@ export function guardNote(result) {
   const serious = result.findings.filter((f) => f.severity === "critical" || f.severity === "high");
   if (!serious.length) return null;
   return serious.some((f) => f.ruleId.startsWith("supabase."))
-    ? "This scan read your SQL files. Caelo Guard (US$249/month) checks SQL changes in up to 5 GitHub repositories on default-branch pushes and pull requests. See: caelo guard"
-    : "Caelo Guard (US$249/month) scans pushes to your default branch and pull requests for you, in up to 5 GitHub repositories. See: caelo guard";
+    ? "This scan read your SQL files. Caelo Guard (US$249/month) checks SQL changes in one GitHub repository on default-branch pushes and pull requests. Each additional repository is US$99/month. See: caelo guard"
+    : "Caelo Guard (US$249/month) scans pushes to your default branch and pull requests in one GitHub repository. Each additional repository is US$99/month. See: caelo guard";
 }
 
 function ask(question) {
@@ -45,7 +45,7 @@ export async function afterScan(result, { offered }) {
   const stop = () => process.exit(exitCode);
   process.on("SIGINT", stop);
   try {
-    console.log("\nOptional: sign in to see your Caelo plan and purchases in this terminal. Scans stay free, and nothing from this scan is sent.");
+    console.log("\nOptional: sign in to see your Caelo plan and purchases in this terminal. Scans stay free, and nothing from this scan is sent. Enter your password only in the browser at caelo.sh.");
     const answer = await ask("Sign in now? (y = yes, Enter = not now, never = stop asking) ");
     if (answer === "never") {
       setPrompts(false);

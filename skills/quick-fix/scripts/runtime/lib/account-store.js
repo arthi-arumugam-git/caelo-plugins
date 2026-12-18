@@ -64,9 +64,15 @@ function write(name, value) {
   }
 }
 
+export function validSession(s) {
+  return Boolean(s && typeof s.token === "string" && TOKEN.test(s.token) &&
+    typeof s.username === "string" && /^[a-z0-9_-]{3,32}$/.test(s.username) &&
+    Number.isSafeInteger(s.expiresAt) && s.expiresAt > Date.now() / 1000);
+}
+
 export function loadSession() {
   const s = read("session.json");
-  if (!s || !TOKEN.test(s.token) || !/^[a-z0-9_-]{3,32}$/.test(s.username) || !Number.isSafeInteger(s.expiresAt) || s.expiresAt <= Date.now() / 1000) return null;
+  if (!validSession(s)) return null;
   return { token: s.token, username: s.username, expiresAt: s.expiresAt, offerGuard: s.offerGuard === true };
 }
 export const saveSession = (session) => write("session.json", session);

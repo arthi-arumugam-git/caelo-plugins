@@ -3,7 +3,7 @@
 Documentation checked 17 December 2026. These are ready-to-merge examples, not installed settings or a claim of runtime parity across every client. Every sample starts the same server:
 
 ```text
-npx -y caelo@0.1.8 --mcp
+npx -y caelo@0.1.9 --mcp
 ```
 
 They contain no automatic approval, trust, enabling/disabling, permission, environment or hook settings. Saving a server configuration can still make a client start it according to that client's existing settings. Review the settings and permissions before installation.

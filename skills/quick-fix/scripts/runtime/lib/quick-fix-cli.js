@@ -1,4 +1,5 @@
 import { applyFix, previewFix } from "./quick-fix.js";
+import { inCi } from "./after-scan.js";
 
 async function readGrant(stream) {
   if (stream.isTTY) process.stderr.write("Paste the grant and press Enter. Input is hidden.\n");
@@ -73,6 +74,11 @@ export async function runQuickFix(argv) {
         console.log("You can add the line yourself, then rerun npx caelo . from the project folder to verify the change.");
       }
     } else {
+      if (process.stdin.isTTY && (inCi() || !process.stdout.isTTY || !process.stderr.isTTY)) {
+        console.error("Noninteractive repair requires a grant on standard input. Pipe a grant or retry in an interactive terminal.");
+        process.exitCode = 2;
+        return true;
+      }
       const token = await purchasedGrant(options[0]) ?? await readGrant(process.stdin);
       const result = applyFix(options[0], token);
       console.log((result.already ? "Already applied. " : "") + "Git and a complete Caelo rescan verified the ignore rule for " + result.file + ".");
